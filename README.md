@@ -1,50 +1,26 @@
+<p align="center"><img src="src/main/resources/assets/bountifulores/icon.png" width="128" alt="Bountiful Ores icon"></p>
+
 # Bountiful Ores
 
-Fabric mod for **Minecraft 26.3** (Java 25, unobfuscated Mojang names, no mappings).
+A small vanilla-plus Fabric mod for **Minecraft 26.3**: ores drop a bit more, like copper does, but less of it. XP scales to match.
 
-| Component | Version |
-|---|---|
-| Minecraft | 26.3 |
-| Fabric Loader / API | 0.20.1 / 0.166.2+26.3 |
-| Fabric Loom / Gradle | 1.19.4 / 9.8.2 |
-| PocketCanvasCore | 1.0.0+26.3 (nested in the jar) |
-| PocketUICore | 1.16.0+26.3 (nested in the jar) |
-| Mod Menu | 21.0.1 (dev-only, never shipped) |
-| JUnit | 6.1.3 |
+| Ore | Vanilla | Bountiful Ores |
+|---|---|---|
+| Iron, gold | 1 | 1-3 |
+| Coal, diamond, emerald, nether quartz | 1 | 1-2 |
+| Redstone | 4-5 | 5-7 |
+| Lapis | 4-9 | 6-12 |
+| Nether gold | 2-6 | 3-8 |
+| Copper | 2-5 | unchanged |
 
-## Commands (PowerShell)
+- Applies to deepslate variants too. Fortune still stacks on top; Silk Touch still drops the ore block.
+- XP: when you mine an XP-dropping ore, there's a chance to roll its vanilla XP once more, sized so XP rises by about as much as the drops do. Iron and gold give more XP through smelting the extra raw ore.
+- No new items or blocks. Server-side logic; requires Fabric API.
 
-| Task | Command |
-|---|---|
-| Build + unit tests | `.\gradlew.bat build` |
-| Unit tests only | `.\gradlew.bat test` |
-| Launch the dev client | `.\gradlew.bat runClient` |
-| In-game smoke test | `.\gradlew.bat runClientGameTest` |
-| Everything, one-line results | `.\scripts\verify.ps1` (`-SkipGameTest`, `-NoDaemon`) |
+## Build (PowerShell)
 
-`runClientGameTest` starts a real client window, joins a world, drives input and takes
-screenshots in `build\run\clientGameTest\screenshots\`. It exits on its own (about 1.5 minutes).
+```powershell
+.\gradlew.bat build   # jar in build\libs
+```
 
-## Layout
-
-- `src/main`: common code. `src/client`: client-only code (incl. the gametest, `ExampleCanvasScreen`, `ExamplePocketScreen`).
-- `src/test`: JUnit tests for pure logic. Write the test first, watch it fail, then implement.
-- Mixins: `*.mixins.json` use `defaultRequire: 1`, so a mixin that fails to apply fails the boot.
-
-## Notes
-
-- **Java 25 is required.** Point Gradle at it once per machine in `~/.gradle/gradle.properties`:
-  `org.gradle.java.home=C:/Program Files/Java/jdk-25.0.2`
-- **PocketCanvasCore and PocketUICore come from `~/.m2`** (`mavenLocal`), not a remote repo. Both were
-  ported to 26.3; the patches against the original sources are in `docs/pocket-26.3-port/`.
-- **26.3 input differences (PocketUICore):** Minecraft moved from GLFW to SDL3. Use `PocketKeys.*`
-  (maps to `InputConstants`) instead of GLFW constants; left mouse button is `1`, not `0`; open screens
-  with `Minecraft.getInstance().gui.setScreen(...)`. Gamepad support goes through SDL and is guarded, so a
-  missing controller never crashes the client. It is only unit-tested against a fake backend (no real
-  controller test yet); Controlify has no 26.x release.
-- The dev client uses software OpenGL on some machines, so startup is slow. That is expected.
-- GitHub Actions runs on manual dispatch only (runners cannot see the local Pocket artifact).
-
-## License
-
-CC0-1.0, like the Fabric example mod this started from.
+License: CC0-1.0
