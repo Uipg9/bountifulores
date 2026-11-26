@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "bountifulores",
+	"version": "${version}",
+	"name": "Bountiful Ores",
+	"description": "Ores drop a bit more, like copper but less: iron and gold 1-3, coal, diamond, emerald and quartz 1-2, more redstone and lapis. XP scales to match. Fortune still stacks on top.",
+	"authors": ["Uipg9"],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/bountifulores/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.brian.bountifulores.Bountifulores"],
+		"fabric-client-gametest": ["dev.brian.bountifulores.client.BountifuloresClientGameTest"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
