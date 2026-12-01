@@ -1,6 +1,6 @@
 # Bountiful Ores: working notes for Claude
 
-- Bountiful Ores mod. Durability rule lives in DurabilityPolicy (pure Java, unit-tested).
+- Bountiful Ores mod. Bonus-XP decision lives in XpBonus (pure Java, unit-tested); loot-table overrides in `data/minecraft/loot_table/blocks`.
 - Minecraft 26.3 Fabric mod. Java 25. Unobfuscated: use Mojang names, never add mappings/yarn.
 - TDD: write a failing JUnit test in `src/test` first, then implement. In-game checks go in
   `src/client/.../*ClientGameTest.java`.

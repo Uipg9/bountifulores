@@ -19,10 +19,22 @@ public final class XpBonus {
 
 	private XpBonus() {}
 
-	/** @param blockPath block id path, e.g. {@code deepslate_coal_ore}; returns 0 for non-boosted blocks. */
-	public static double chanceFor(String blockPath) {
-		if (!blockPath.endsWith("_ore")) return 0;
+	/**
+	 * @param namespace block id namespace; only {@code minecraft} ores are boosted
+	 * @param blockPath block id path, e.g. {@code deepslate_coal_ore}; returns 0 for non-boosted blocks.
+	 */
+	public static double chanceFor(String namespace, String blockPath) {
+		if (!"minecraft".equals(namespace) || !blockPath.endsWith("_ore")) return 0;
 		String key = blockPath.replaceFirst("^deepslate_", "").replaceFirst("_ore$", "");
 		return CHANCES.getOrDefault(key, 0.0);
+	}
+
+	/**
+	 * Bonus-roll chance for one block break. Zero when vanilla gives no XP anyway: creative, wrong tool
+	 * (no drops, no XP) or Silk Touch.
+	 */
+	public static double bonusChance(boolean creative, boolean correctTool, boolean silkTouch, String namespace, String blockPath) {
+		if (creative || !correctTool || silkTouch) return 0;
+		return chanceFor(namespace, blockPath);
 	}
 }

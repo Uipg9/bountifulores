@@ -17,6 +17,15 @@ A small vanilla-plus Fabric mod for **Minecraft 26.3**: ores drop a bit more, li
 - XP: when you mine an XP-dropping ore, there's a chance to roll its vanilla XP once more, sized so XP rises by about as much as the drops do. Iron and gold give more XP through smelting the extra raw ore.
 - No new items or blocks. Server-side logic; requires Fabric API.
 
+## Porting
+
+The loot tables in `src/main/resources/data/minecraft/loot_table/blocks` are frozen copies of the **26.3** vanilla tables with a `set_count` added. On every Minecraft port, regenerate the vanilla tables, re-apply the `set_count` modifiers, and re-run the tests (`BountifulOresTest`, plus the client gametest, which checks every table still loads).
+
+```powershell
+# Dump vanilla data (needs JDK 25; quote the -D arg in PowerShell)
+& "C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-DbundlerMainClass=net.minecraft.data.Main" -jar ~\.gradle\caches\fabric-loom\<mc_version>\minecraft-server.jar --server --output <dir>
+```
+
 ## Build (PowerShell)
 
 ```powershell
