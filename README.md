@@ -2,7 +2,7 @@
 
 # Bountiful Ores
 
-A small vanilla-plus Fabric mod for **Minecraft 26.3**: ores drop a bit more, like copper does, but less of it. XP scales to match.
+A small vanilla-plus Fabric mod for **Minecraft 26.4**: ores drop a bit more, like copper does, but less of it. XP scales to match.
 
 | Ore | Vanilla | Bountiful Ores |
 |---|---|---|
@@ -19,7 +19,7 @@ A small vanilla-plus Fabric mod for **Minecraft 26.3**: ores drop a bit more, li
 
 ## Porting
 
-The loot tables in `src/main/resources/data/minecraft/loot_table/blocks` are frozen copies of the **26.3** vanilla tables with a `set_count` added. On every Minecraft port, regenerate the vanilla tables, re-apply the `set_count` modifiers, and re-run the tests (`BountifulOresTest`, plus the client gametest, which checks every table still loads).
+The loot tables in `src/main/resources/data/minecraft/loot_table/blocks` are frozen copies of the **26.4** vanilla tables with a `set_count` added. On every Minecraft port, regenerate the vanilla tables, re-apply the `set_count` modifiers, and re-run the tests (`BountifulOresTest`, plus the client gametest, which checks every table still loads).
 
 ```powershell
 # Dump vanilla data (needs JDK 25; quote the -D arg in PowerShell)

@@ -42,7 +42,7 @@ public class Bountifulores implements ModInitializer {
 				id.getNamespace(), id.getPath());
 			if (chance > 0 && server.getRandom().nextDouble() < chance) {
 				// Re-runs the ore's own XP roll (Fortune etc. apply as for the real break).
-				state.spawnAfterBreak(server, pos, tool, true);
+				state.spawnAfterBreak(server, pos, tool, true, player);
 			}
 		});
 	}
